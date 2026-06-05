@@ -1,0 +1,57 @@
+{
+  "stage_id": "0952F_R10_AGENT_RENDER_BLOCKS_INPUT_CONTRACT",
+  "task_type": "contract_only",
+  "final_status": "CONTRACT_PASS",
+  "recommended_next_stage": "0952F_R11_AGENT_RENDER_BLOCKS_INPUT_FIXTURE_CONTRACT",
+  "repo_validation_entries": [
+    "docs/foundation/workbench_render_block_registry_contract_0952F_R6.md",
+    "docs/foundation/workbench_render_block_registry_contract_0952F_R6.json",
+    "docs/audit/workbench_render_block_registry_readonly_apply_0952F_R7_report.md",
+    "docs/foundation/workbench_render_block_registry_readonly_apply_0952F_R7_result.json",
+    "docs/audit/workbench_render_block_registry_readonly_smoke_0952F_R8_report.md",
+    "docs/foundation/workbench_render_block_registry_readonly_smoke_0952F_R8_result.json",
+    "docs/audit/workbench_render_block_registry_readonly_seal_0952F_R9_report.md",
+    "docs/foundation/workbench_render_block_registry_readonly_seal_0952F_R9_result.json",
+    "frontend/workbench/workbench_dynamic_cards_v1.js",
+    "frontend/workbench/workbench_agent_runtime_client_v1.js",
+    "docs/foundation/agent_render_blocks_input_contract_0952F_R10.md",
+    "docs/foundation/agent_render_blocks_input_contract_0952F_R10.json",
+    "docs/audit/agent_render_blocks_input_contract_0952F_R10_report.md",
+    "scripts/validate_agent_render_blocks_input_contract_0952F_R10.py"
+  ],
+  "zip_entries": [
+    "docs/audit/agent_render_blocks_input_contract_0952F_R10_report.md",
+    "docs/audit/workbench_render_block_registry_readonly_apply_0952F_R7_report.md",
+    "docs/audit/workbench_render_block_registry_readonly_seal_0952F_R9_report.md",
+    "docs/audit/workbench_render_block_registry_readonly_smoke_0952F_R8_report.md",
+    "docs/audit_packages/agent_render_blocks_input_contract_0952F_R10_manifest.json",
+    "docs/foundation/agent_render_blocks_input_contract_0952F_R10.json",
+    "docs/foundation/agent_render_blocks_input_contract_0952F_R10.md",
+    "docs/foundation/workbench_render_block_registry_contract_0952F_R6.json",
+    "docs/foundation/workbench_render_block_registry_contract_0952F_R6.md",
+    "docs/foundation/workbench_render_block_registry_readonly_apply_0952F_R7_result.json",
+    "docs/foundation/workbench_render_block_registry_readonly_seal_0952F_R9_result.json",
+    "docs/foundation/workbench_render_block_registry_readonly_smoke_0952F_R8_result.json",
+    "frontend/workbench/workbench_agent_runtime_client_v1.js",
+    "frontend/workbench/workbench_dynamic_cards_v1.js",
+    "scripts/validate_agent_render_blocks_input_contract_0952F_R10.py"
+  ],
+  "zip_rules": {
+    "no_absolute_paths": true,
+    "no_backslashes": true,
+    "no_parent_paths": true,
+    "manifest_must_match_zip_exactly": true
+  },
+  "safety_flags": {
+    "provider_called": false,
+    "real_runtime_executed": false,
+    "memory_read": false,
+    "memory_write": false,
+    "feishu_write": false,
+    "formal_scoring": false,
+    "formal_export": false,
+    "endpoint_created": false,
+    "server_deploy": false,
+    "student_data_processed": false
+  }
+}

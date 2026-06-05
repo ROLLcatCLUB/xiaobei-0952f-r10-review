@@ -1,0 +1,177 @@
+{
+  "contract_id": "agent_render_blocks_input_contract_0952F_R10",
+  "stage_id": "0952F_R10_AGENT_RENDER_BLOCKS_INPUT_CONTRACT",
+  "schema_version": "agent_render_blocks_input_contract.v1",
+  "contract_status": "READY_FOR_REVIEW",
+  "final_status": "CONTRACT_PASS",
+  "recommended_next_stage": "0952F_R11_AGENT_RENDER_BLOCKS_INPUT_FIXTURE_CONTRACT",
+  "task_type": "contract_only",
+  "inherits_from": {
+    "0952F_R6": "docs/foundation/workbench_render_block_registry_contract_0952F_R6.md",
+    "0952F_R7": "docs/audit/workbench_render_block_registry_readonly_apply_0952F_R7_report.md",
+    "0952F_R8": "docs/audit/workbench_render_block_registry_readonly_smoke_0952F_R8_report.md",
+    "0952F_R9": "docs/audit/workbench_render_block_registry_readonly_seal_0952F_R9_report.md"
+  },
+  "top_level_shape": {
+    "required_field": "render_blocks",
+    "schema_version": "agent_render_blocks.v1",
+    "source_contract": "0952F_R10_AGENT_RENDER_BLOCKS_INPUT_CONTRACT",
+    "target": "right_workspace",
+    "mode": "readonly_preview",
+    "required_children": [
+      "schema_version",
+      "source_contract",
+      "target",
+      "mode",
+      "blocks",
+      "compatibility",
+      "safety"
+    ]
+  },
+  "allowed_block_types": [
+    "heading",
+    "paragraph",
+    "markdown",
+    "list",
+    "table",
+    "evidence",
+    "review_gate",
+    "action_bar",
+    "legacy_card",
+    "card_grid",
+    "debug"
+  ],
+  "global_required_block_fields": [
+    "block_id",
+    "type",
+    "status",
+    "source",
+    "warnings",
+    "teacher_confirmation_required"
+  ],
+  "global_optional_block_fields": [
+    "title",
+    "subtitle",
+    "metadata",
+    "actions"
+  ],
+  "global_forbidden_fields": [
+    "raw_html",
+    "html",
+    "unsafe_html",
+    "script",
+    "style",
+    "iframe",
+    "svg",
+    "onload",
+    "onclick",
+    "onerror",
+    "onmouseover",
+    "javascript:",
+    "custom_css",
+    "custom_js",
+    "dom",
+    "jsx",
+    "component",
+    "endpoint_config",
+    "provider_config",
+    "api_key",
+    "secret",
+    "token",
+    "database_write",
+    "memory_write",
+    "feishu_write",
+    "formal_scoring",
+    "formal_export",
+    "deploy"
+  ],
+  "block_schemas": {
+    "heading": {
+      "required_fields": ["block_id", "type", "level", "title", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_fields": ["subtitle", "anchor"],
+      "forbidden_fields": ["content", "markdown", "html", "raw_html"]
+    },
+    "paragraph": {
+      "required_fields": ["block_id", "type", "text", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_fields": ["title", "tone", "metadata"],
+      "forbidden_fields": ["html", "raw_html", "markdown_html"]
+    },
+    "markdown": {
+      "required_fields": ["block_id", "type", "content_format", "markdown", "status", "source", "warnings", "teacher_confirmation_required"],
+      "required_values": {"content_format": "safe_markdown"},
+      "optional_fields": ["title", "safe_markdown_profile", "metadata"],
+      "forbidden_fields": ["html", "raw_html", "script", "style", "iframe", "svg", "javascript_url", "custom_css", "custom_js"]
+    },
+    "list": {
+      "required_fields": ["block_id", "type", "ordered", "items", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_item_fields": ["title", "text", "status", "source_ref"],
+      "forbidden_item_fields": ["html", "raw_html", "script", "style", "onload", "onclick"]
+    },
+    "table": {
+      "required_fields": ["block_id", "type", "columns", "rows", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_fields": ["caption", "row_limit", "metadata"],
+      "forbidden_fields": ["html", "raw_html", "script", "style", "iframe", "svg"]
+    },
+    "evidence": {
+      "required_fields": ["block_id", "type", "title", "items", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_item_fields": ["source_ref", "confidence", "status"],
+      "forbidden_fields": ["hidden_data", "raw_student_data", "endpoint_config", "provider_trace"]
+    },
+    "review_gate": {
+      "required_fields": ["block_id", "type", "title", "message", "blocking_reasons", "warnings", "status", "source", "teacher_confirmation_required"],
+      "optional_fields": ["severity", "next_questions"],
+      "forbidden_fields": ["write_approval", "deploy_approval", "scoring_approval"]
+    },
+    "action_bar": {
+      "required_fields": ["block_id", "type", "actions", "status", "source", "warnings", "teacher_confirmation_required"],
+      "allowed_action_types": ["accept", "refine", "ask_followup", "regenerate", "lock", "unlock", "reject", "restore", "fill_context", "defer", "mark_pending"],
+      "effect": "dry_run_intent_only",
+      "forbidden_effects": ["database_write", "feishu_write", "provider_call", "memory_write", "formal_scoring", "formal_export", "deploy", "endpoint_created", "activate_candidate"]
+    },
+    "legacy_card": {
+      "required_fields": ["block_id", "type", "card_update", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_fields": ["title", "metadata"],
+      "forbidden_fields": ["component", "html", "raw_html", "custom_css", "custom_js", "endpoint_config"]
+    },
+    "card_grid": {
+      "required_fields": ["block_id", "type", "title", "cards", "status", "source", "warnings", "teacher_confirmation_required"],
+      "optional_fields": ["layout", "metadata"],
+      "forbidden_fields": ["dom", "component_factory", "html", "raw_html"]
+    },
+    "debug": {
+      "required_fields": ["block_id", "type", "message", "status", "source", "warnings", "teacher_confirmation_required"],
+      "required_values": {"status": "debug_only", "teacher_confirmation_required": false},
+      "forbidden_fields": ["secret", "token", "provider_trace", "endpoint_config", "raw_student_data"]
+    }
+  },
+  "compatibility_with_card_updates": {
+    "card_updates_not_deprecated": true,
+    "single_card_update_maps_to": "legacy_card",
+    "multiple_card_updates_map_to": "card_grid",
+    "can_render_card_updates_remains_meaningful": true,
+    "can_render_blocks_is_additive_readonly": true
+  },
+  "failure_policy": {
+    "unknown_block_type": "downgrade_to_debug_or_review_gate",
+    "malformed_block": "render_valid_blocks_and_report_debug",
+    "must_not_interrupt_workspace_render": true,
+    "must_not_execute_unknown_content": true
+  },
+  "safety_boundaries": {
+    "frontend_business_files_modified": false,
+    "backend_runtime_modified": false,
+    "endpoint_created": false,
+    "provider_called": false,
+    "real_runtime_executed": false,
+    "memory_read": false,
+    "memory_write": false,
+    "feishu_write": false,
+    "formal_scoring": false,
+    "formal_export": false,
+    "server_deploy": false,
+    "student_data_processed": false,
+    "artifact_package_editor_complete": false,
+    "action_bar_real_write": false,
+    "backend_native_render_blocks_generation_enabled": false
+  }
+}
